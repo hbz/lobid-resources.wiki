@@ -1,0 +1,1 @@
+- No ZDB-ID-based URIs anymore (see https://github.com/hbz/lobid/issues/292)
