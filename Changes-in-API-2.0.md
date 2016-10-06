@@ -16,15 +16,15 @@
 | shortTitle      | title + type AbbreviatedTitle        |                 |                 | see also http://www.loc.gov/bibframe/docs/pdf/bf2-titles-apr2016.pdf              |
 | translator      | bf:relator  + marcrel:trl            |                 |                 | see also https://github.com/hbz/lobid-resources/issues/38                         |
 | volume          |                -                     |        -        |         -       | We can remove the property altogether having implemented https://github.com/lobid/lodmill/issues/497. (We only kept bibo:volume to not break API 1.0.) |
-| Article         |                                      |                 |                 |                                                                                   |
-| Book            |                                      |                 |                 |                                                                                   |
-| Collection      |                                      |                 |                 |                                                                                   |
-| Journal         |                                      |                 |                 |                                                                                   |
-| MultiVolumeBook |                                      |                 |                 |                                                                                   |
-| Newspaper       |                                      |                 |                 |                                                                                   |
-| Periodical      |                                      |                 |                 |                                                                                   |
-| Proceedings     |                                      |                 |                 |                                                                                   |
-| ReferenseSource |                                      |                 |                 |                                                                                   |
-| Report          |                                      |                 |                 |                                                                                   |
-| Series          |                                      |                 |                 |                                                                                   |
-| Thesis          |                                      |                 |                 |                                                                                   |
+| Article         |                ?                     |                 |                 |                                                                                   |
+| Book            |                ?                     |                 |                 |                                                                                   |
+| Collection      |           Collection                 |                 |                 |                                                                                   |
+| Journal         |                ?                     |                 |                 |                                                                                   |
+| MultiVolumeBook |                ?                     |                 |                 |                                                                                   |
+| Newspaper       |                ?                     |                 |                 |                                                                                   |
+| Periodical      |                ?                     |                 |                 |                                                                                   |
+| Proceedings     |                ?                     |                 |                 |                                                                                   |
+| ReferenceSource |                ?                     |                 |                 |                                                                                   |
+| Report          |                ?                     |                 |                 |                                                                                   |
+| Series          |                ?                     |                 |                 |                                                                                   |
+| Thesis          |                ?                     |                 |                 |                                                                                   |
