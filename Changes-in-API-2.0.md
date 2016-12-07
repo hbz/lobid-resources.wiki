@@ -2,10 +2,11 @@
 - `isbn10` -> `isbn`
 
 
-## Replace bibo properties and classes
+## Prefer schema.org and Bibframe over Bibo et al? 
 
 | Bibo            |                 Bibframe             |                      GND                    |      Other      |                                    Comment                                        |
 |-----------------|--------------------------------------|---------------------------------------------|-----------------|-----------------------------------------------------------------------------------|
+| abstract        |               bf:summary             |                                             |http://schema.org/description| see also http://www.loc.gov/bibframe/docs/pdf/bf2-identifiers-apr2016.pdf         |
 | doi             |          identifiedBy + type Doi     |                                             |                 | see also http://www.loc.gov/bibframe/docs/pdf/bf2-identifiers-apr2016.pdf         |
 | edition         | editionEnumeration, editionStatement |                                             |                 |                                                                                   |
 | editor          |     bf:relator + marcrel:edt         |                                             |                 | see also https://github.com/hbz/lobid-resources/issues/38                         |
@@ -30,5 +31,5 @@
 | PublishedScore  |                ?                     |[1071861417](http://d-nb.info/gnd/1071861417)|http://vivoweb.org/ontology/core#Score|                                                                                   |
 | ReferenceSource |                ?                     |[Wörterbuch](http://d-nb.info/gnd/4066724-8), [Enzyklopädie](http://d-nb.info/gnd/4014986-9)|                 |                                                                                   |
 | Report          |                ?                     |[4128022-2](http://d-nb.info/gnd/4128022-2)|http://schema.org/Report|                                                                                   |
-| Series          |                  ?                   |                                             |                 |[rdami:1003](http://rdaregistry.info/termList/ModeIssue/1003) is a broader concept, isn't it?|
-| Thesis          |                ?                     |[4113937-9](http://d-nb.info/gnd/4113937-9)                                             |                 |       
+| Series          |                  ?                   |                                             |https://schema.org/Series|[rdami:1003](http://rdaregistry.info/termList/ModeIssue/1003) is a broader concept, isn't it?|
+| Thesis          |                ?                     |[4113937-9](http://d-nb.info/gnd/4113937-9)|https://schema.org/Thesis|       
