@@ -10,6 +10,8 @@
 | alternativeTitle|     bf:title + bf:CollectiveTitle    |                                             |                 |                                                                                   |
 | callNumber      |     bf:identifiedBy + bf:ShelfMark   |                                             |                 |                                                                                   |
 | collectedBy     |                    ?                 |                                             |                 |                                                                                   |
+| containedIn     |                    ?                 |                                             |                 |                                                                                   |
+|corporateBodyForTitle|                    ?                 |                                             |                 |                                                                                   |
 | doi             |          identifiedBy + type Doi     |                                             |                 | see also http://www.loc.gov/bibframe/docs/pdf/bf2-identifiers-apr2016.pdf         |
 | edition         | editionEnumeration, editionStatement |                                             |                 |                                                                                   |
 | editor          |     bf:relator + marcrel:edt         |                                             |                 | see also https://github.com/hbz/lobid-resources/issues/38                         |
