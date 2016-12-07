@@ -4,6 +4,8 @@
 
 ## Prefer schema.org and Bibframe over Bibo et al?
 
+**See also the current API 2.0 context document (2016-12-07) as hjson file with comments: https://gist.github.com/acka47/74f24ec7a23a152f30575d64fb23fa44**
+
 | lobid JSON key  |                 Bibframe             |                      GND                    |      Other      |                                    Comment                                        |
 |-----------------|--------------------------------------|---------------------------------------------|-----------------|-----------------------------------------------------------------------------------|
 | abstract        |               bf:summary             |                                             |http://schema.org/description| see also http://www.loc.gov/bibframe/docs/pdf/bf2-identifiers-apr2016.pdf         |
