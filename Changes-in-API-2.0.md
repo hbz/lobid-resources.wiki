@@ -6,6 +6,7 @@
 
 ----
 **This page is not updated. For up-to-date information see comments ib the current API 2.0 context document (2016-12-07) as hjson file: https://gist.github.com/acka47/74f24ec7a23a152f30575d64fb23fa44**
+
 ----
 
 | lobid JSON key  |                 Bibframe             |                      GND                    |      Other      |                                    Comment                                        |
