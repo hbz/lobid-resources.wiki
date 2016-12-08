@@ -4,7 +4,9 @@
 
 ## Prefer schema.org and Bibframe over Bibo et al?
 
-**See also the current API 2.0 context document (2016-12-07) as hjson file with comments: https://gist.github.com/acka47/74f24ec7a23a152f30575d64fb23fa44**
+----
+**This page is not updated. For up-to-date information see comments ib the current API 2.0 context document (2016-12-07) as hjson file: https://gist.github.com/acka47/74f24ec7a23a152f30575d64fb23fa44**
+----
 
 | lobid JSON key  |                 Bibframe             |                      GND                    |      Other      |                                    Comment                                        |
 |-----------------|--------------------------------------|---------------------------------------------|-----------------|-----------------------------------------------------------------------------------|
@@ -45,8 +47,31 @@
 | issn            | identifiedBy + type Issn             |                                             |                 | see also http://www.loc.gov/bibframe/docs/pdf/bf2-identifiers-apr2016.pdf         |
 | lccn            | identifiedBy + type Lccn             |                                             |                 | see also http://www.loc.gov/bibframe/docs/pdf/bf2-identifiers-apr2016.pdf         |
 | issued          |              ?                       |                                             |                 |                                                                                   |
+| label           |                                      |                                             |                 |                                                                                   |
+| language        |         bf:language                  |                                             |                 |                                                                                   |
+| longitudeAndLatitude|                                      |                                             |                 |                                                                                   |
+| medium          |                                      |                                             |                 |                                                                                   |
+| multiVolumeWork |                                      |                                             |                 |                                                                                   |
+| note            |                                      |                                             |                 |                                                                                   |
+| numbering       |                                      |                                             |                 |                                                                                   |
+| nwbibspatial    |                                      |                                             |                 |                                                                                   |
+| nwbibssubject   |                                      |                                             |                 |                                                                                   |
 | oclcnum         | identifiedBy + type ?                |                                             |                 |                                                                                   |
+| otherTitleInformation|                                      |                                             |                 |                                                                                   |
+| owner           |                                             |                 |                                                                                   |
+| placeOfPublication|                                             |                 |                                                                                   |
+| primaryTopic    |                                             |                 |                                                                                   |
+| publicationStatement|                                             |                 |                                                                                   |
+| publisher       |     bf:provisionActivity + ?         |                 |                                                                                   |
+| rpbSubject      |                                             |                 |                                                                                   |
+| sameAs          |                                             |                 |                                                                                   |
+| seeAlso         |                                             |                 |                                                                                   |
 | shortTitle      | title + type AbbreviatedTitle        |                                             |                 | see also http://www.loc.gov/bibframe/docs/pdf/bf2-titles-apr2016.pdf              |
+| similar         |                                             |                 |                                                                                   |
+| source          |                                             |                 |                                                                                   |
+| spatial         |                                             |                 |                                                                                   |
+| statementOfResponsibility|                                             |                 |                                                                                   |
+| subject         |                                             |                 |                                                                                   |
 | translator      | bf:relator  + marcrel:trl            |                                             |                 | see also https://github.com/hbz/lobid-resources/issues/38                         |
 | volume          |                -                     |        -                                    |         -       | We can remove the property altogether having implemented https://github.com/lobid/lodmill/issues/497. (We only kept bibo:volume to not break API 1.0.) |
 | ArchivalResource|              Archival                |                                             |                 |                                                                                   |
