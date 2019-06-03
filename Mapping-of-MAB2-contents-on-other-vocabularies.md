@@ -1,7 +1,7 @@
 This table should answer questions like "where does this json comes from?". It builds partly on https://github.com/hbz/lobid/issues/161#issuecomment-272420198. → stands for "mapped on". Nearly identical titles were put together to shorten the table. Status: 22th March 2017
 
 Number MAB2 | if & how transformed
----------- | -------------- | ------------------------
+---------- | -------------- | 
 001 | Contains subject URI / volume number
 002 | Mapped on dc/terms/created if matches format, used for ns-lobid-resource/about
 003 | → dc/terms/modified
