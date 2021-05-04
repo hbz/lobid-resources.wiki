@@ -247,7 +247,7 @@
 |651|Nebeneintragung unter einem Schlagwort - Geografischer Name| - |
 |653|Indexierungsterm - nicht normiert| - |
 |654|Nebeneintragung unter einem Schlagwort - Normiertes Sachschlagwort| - |
-|655|Indexierungsterm - Genre/Formschlagwort| - |
+|655|Indexierungsterm - Genre/Formschlagwort| "natureOfConten" |
 |656|Indexierungsterm - Beruf| - |
 |657|Indexierungsterm - Funktion| - |
 |658|Indexierungsterm - Lehrplanziel| - |
