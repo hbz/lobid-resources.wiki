@@ -1,4 +1,4 @@
-# webhook: updating and creating an index
+# webhook: updating, creating and switching an index
 
 The webhook configuration is part of web/conf/resources.conf.
 
@@ -106,26 +106,29 @@ We always directly see what's going on. Stop the web app by pressing `strg + c`.
 
 You can see the port where it's running (`7505`). Detach from the screen session when it started up successfully, i.e. when you see ``[info] p.c.s.NettyServer - Listening for HTTP on /0:0:0:0:0:0:0:0:7505"``. Detaching is done by pressing `strg + a + d` (press and hold `strg and type `ad`. You should be detached and back to normal shell. Here you can exit the shell - the daemon (aka the web app) invoked in the screen session will not be terminated (if you would invoke the daemon in your normal shell it would be terminated if you exit the terminal).
 
-## server
+# server
 
 We have git cloned repos at three locations:
 
-### production
+## production
 
-The production web app (the one serving "https://alma.lobid.org/resources/" ) is deployed at two server, one of them is the fallback server. If the prodcution web app is failing, apache (using the HA proxy directive) automatically switches to the fallback server at `quaoar1:7507` when `weywot2:7507` is down, e.g. when `weywot2:7507` is restarted when deploying. Thus we always have a seemingly working API. Apache switches back to `weywot2:7507` if that one is up again. Both apps are monitored by `monit`.
+The production web app (the one serving "https://alma.lobid.org/resources/" ) is deployed at two server, one of them is the fallback server. If the production web app is failing, apache (using the HA proxy directive) automatically switches to the fallback server at `quaoar1:7507` when `weywot2:7507` is down, e.g. when `weywot2:7507` is restarted when deploying. Thus we always have a seemingly working API. Apache switches back to `weywot2:7507` if that one is up again. Both apps are monitored by `monit`.
 
 The web app (aka "the API") uses the index configured with `index.name`.
 
-#### weywot2, port 7507
+### weywot2, port 7507
 
-At `sol@weywot2:~/git/lobid-resources-alma` the production API is deployed. It serves "https://alma.lobid.org/resources/".
+At `sol@weywot2:~/git/lobid-resources-alma` the production API is deployed.
 
-#### quaor1, port 7507
+### quaor1, port 7507
 
-At `sol@quaoar1:~/git/lobid-resources-alma` the production API fallback is deployed. It also serves "https://alma.lobid.org/resources/".
+At `sol@quaoar1:~/git/lobid-resources-alma` the production API fallback is deployed.
 
-#### test: weywot2, port 7505
-
-At ``sol@weywot2:~/git/lobid-resources-test``. This is also the quick test place for Aleph lobid API (thus the name is missing `alma` in its path). Don't worry, it's deliberately so.
+## test
 This serves "https://test.alma.lobid.org/resources/" (accessible only when in VPN).
+
+### weywot2, port 7505
+
+At ``sol@weywot2:~/git/lobid-resources-test`` the test API is deployed. This is also the quick test place for Aleph lobid API (thus the name is missing `alma` in its path). Don't worry, it's deliberately so.
+
 
