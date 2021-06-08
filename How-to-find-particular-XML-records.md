@@ -1,5 +1,3 @@
-How to find particular XML records
-
 1. place the XML file to "src/test/resources/alma/almaMarcXmlTestFiles.xml.tar.bz2"
 2. adapt the AlmaTest in [AlmaMarc21XmlToLobidJsonTest.java](https://github.com/hbz/lobid-resources/blob/a7794a371ddb0eee8425e1b0ff366e9c8d8ea5a5/src/test/java/org/lobid/resources/AlmaMarc21XmlToLobidJsonTest.java#L57) to something like this: 
 
