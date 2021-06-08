@@ -1,6 +1,6 @@
 # webhook: updating, creating and switching an index
 
-The webhook configuration is part of web/conf/resources.conf.
+The webhook configuration is part of [web/conf/resources.conf](https://github.com/hbz/lobid-resources/blob/master/web/conf/resources.conf).
 
     webhook = {
         alma = {
