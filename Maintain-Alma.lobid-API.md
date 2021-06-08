@@ -21,6 +21,9 @@ The webhook configuration is part of web/conf/resources.conf.
         }
         email = "change@me"
     }
+    index = {
+      name = "almaresources-staging"
+
 
 ## update an index
 
@@ -82,7 +85,26 @@ The index alias, which is to be switched,  is configured at: `webhook.alma.based
 If you want to deploy a new morph or new programs: 
 It is crucial to know that it is not sufficient to reside in the git repo (`sol@weywot2:[~/git/lobid-resources-test/] `) and do your normal `git pull` and `mvn clean install -DskipTests=true` - you have to also _restart_ the play app so that the new maven build and morphs are taken into account. 
 Note that changing the `webhook` parameters in `web/conf/resources.conf` are loaded dynamically whenever a webhook is called, so you don't need to restart anything when changing these configs. 
+
 _Important_: as the web app is deployed in a high available setting (i.e. mirrored at two different server) you have to deploy at both server: `weywot2` and `quaoar1` to have them both in sync. See following "server" section how to do this. 
+
+Have a look at the logs in `web/logs/*.log` to see whats going on: `application.log` is the log file of the web app, `ETL.log` is the log file of the invoked ETL processes.
+
+## production
+
+To invoke a "restart" of the production API it's sufficient to kill the running web app - it's restarted automatically (see section "server.production" for details). You kill it by first getting the PID ("Process ID") with `lsof -i:7507` and kill it by `kill $PID`. Wait a minute and see if the web app has started automatically by checking with `lsof -i:7507` again.
+
+## test
+
+The test web app is not monitored by `monit` and thus not automatically started - which is a good thing when it comes to testing. It runs in a screen session. Open it by doing: 
+
+``sol@weyowt2:~/git/lobid-resources-test/web $ screen -r`` 
+
+We always directly see what's going on. Stop the web app by pressing `strg + c`. Start it by invoking the last command ( press `strg + cursorUp`) or type:
+ 
+``rm /home/sol/git/lobid-resources-test/web/target/universal/stage/RUNNING_PID; sbt "start 7505"`` 
+
+You can see the port where it's running (`7505`). Detach from the screen session when it started up successfully, i.e. when you see ``[info] p.c.s.NettyServer - Listening for HTTP on /0:0:0:0:0:0:0:0:7505"``. Detaching is done by pressing `strg + a + d` (press and hold `strg and type `ad`. You should be detached and back to normal shell. Here you can exit the shell - the daemon (aka the web app) invoked in the screen session will not be terminated (if you would invoke the daemon in your normal shell it would be terminated if you exit the terminal).
 
 ## server
 
@@ -92,25 +114,18 @@ We have git cloned repos at three locations:
 
 The production web app (the one serving "https://alma.lobid.org/resources/" ) is deployed at two server, one of them is the fallback server. If the prodcution web app is failing, apache (using the HA proxy directive) automatically switches to the fallback server at `quaoar1:7507` when `weywot2:7507` is down, e.g. when `weywot2:7507` is restarted when deploying. Thus we always have a seemingly working API. Apache switches back to `weywot2:7507` if that one is up again. Both apps are monitored by `monit`.
 
+The web app (aka "the API") uses the index configured with `index.name`.
+
 #### weywot2, port 7507
 
-At `sol@weywot2:~/git/lobid-resources-alma` the production is deployed.
+At `sol@weywot2:~/git/lobid-resources-alma` the production API is deployed. It serves "https://alma.lobid.org/resources/".
 
 #### quaor1, port 7507
 
-At `sol@quaoar1:~/git/lobid-resources-alma` the production fallback is deployed
+At `sol@quaoar1:~/git/lobid-resources-alma` the production API fallback is deployed. It also serves "https://alma.lobid.org/resources/".
 
 #### test: weywot2, port 7505
 
-To make tests not interfering with our productive API we use the repo at ``sol@weywot2:~/git/lobid-resources-test``. This is also the quick test place for Aleph lobid API (thus the name is missing `alma` in its path). Don't worry, it's deliberately so.
-This serves "https://test.alma.lobid.org/resources/" (accessible only when in VPN). 
-This web app is not monitored by `monit` and thus not automatically started, which is a good thing when it comes to testing. It runs in a screen session. Open it by doing: 
-
-``solqweyowt2:~/git/lobid-resources-test/web $ screen -r`` 
-
-We always directly see what's going on. Stop the web app by pressing `strg + c`. Start it by invoking the last command ( press `strg + cursorUp`) or type:
- 
-``rm /home/sol/git/lobid-resources-test/web/target/universal/stage/RUNNING_PID; sbt "start 7505"`` 
-
-You can see the port where it's running (`7505`). Detach from the screen session when it started up successfully, i.e. when you see ``[info] p.c.s.NettyServer - Listening for HTTP on /0:0:0:0:0:0:0:0:7505"``. Detaching is done by pressing `strg + a + d` (press and hold `strg and type `ad`. You should be detached and back to normal shell. Here you can exit the shell - the daemon (aka the web app) invoked in the screen session will not be terminated (if you would invoke the daemon in your normal shell it would be terminated if you exit the terminal).
+At ``sol@weywot2:~/git/lobid-resources-test``. This is also the quick test place for Aleph lobid API (thus the name is missing `alma` in its path). Don't worry, it's deliberately so.
+This serves "https://test.alma.lobid.org/resources/" (accessible only when in VPN).
 
