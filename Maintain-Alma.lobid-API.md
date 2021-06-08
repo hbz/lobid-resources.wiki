@@ -40,7 +40,7 @@ If you want to create an index, call the webhook listener like this:
 It's deliberately not possible to created an index not suffixed with a timestamp.
 It's also deliberately not possible to assign an alias not suffixed with `-staging`.
 Both (suffixing timestamp to the index-name and `-staging` to the index-alias) is done automatically.
-The index-alias is created by the value found in `webhook.alma.basedump.indexname` automatically suffixing an `-staging`.
+The index-alias is created by the value found in `webhook.alma.basedump.indexname` automatically suffixing `-staging`.
 
 ## more details
 
@@ -75,7 +75,7 @@ alias manually in two ways:
 
 ``$ curl -Lvvv http://localhost:7505/resources/webhook/switchalias?token=secret``
 
-The index alias, which is to be switched,  is configured at: `webhook.alma.basedump.indexname` . This alias is switched with the alias consisting of this index name plus suffixed `-staging".
+The index alias, which is to be switched,  is configured at: `webhook.alma.basedump.indexname` . This alias is switched with the alias consisting of this index name plus suffixed `-staging`.
 
 # deploy
 
