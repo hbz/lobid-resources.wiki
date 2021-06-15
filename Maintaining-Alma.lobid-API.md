@@ -32,7 +32,7 @@ If you want to update an index, call the webhook listener like this:
 ``sol@weywot2:$ curl http://localhost:7505/resources/webhook/update-alma?token=secret``
 
 The paramter `token` must have the value configured in `webhook.alma.token`. 
-This update call will ETl the file configured in `webhook.alma.update.filename` into the index named as described in `webhook.alma.update.indexname`.
+This update call will ETL the file configured in `webhook.alma.update.filename` into the index named as described in `webhook.alma.update.indexname`.
 
 ## create an index
 
@@ -88,7 +88,7 @@ Note that changing the `webhook` parameters in `web/conf/resources.conf` are loa
 
 _Important_: as the web app is deployed in a high available setting (i.e. mirrored at two different server) you have to deploy at both server: `weywot2` and `quaoar1` to have them both in sync. See following "server" section how to do this. 
 
-Have a look at the logs in `web/logs/*.log` to see whats going on: `application.log` is the log file of the web app, `ETL.log` is the log file of the invoked ETL processes.
+Have a look at the logs in `web/logs/*.log` to see whats going on: `application.log` is the log file of the web app, `ETL.log` is the log file of the invoked ETL processes (that's the library you've built by doing `mvn clean install` at root of the repo).
 
 ## production
 
@@ -104,17 +104,17 @@ We always directly see what's going on. Stop the web app by pressing `strg + c`.
  
 ``rm /home/sol/git/lobid-resources-test/web/target/universal/stage/RUNNING_PID; sbt "start 7505"`` 
 
-You can see the port where it's running (`7505`). Detach from the screen session when it started up successfully, i.e. when you see ``[info] p.c.s.NettyServer - Listening for HTTP on /0:0:0:0:0:0:0:0:7505"``. Detaching is done by pressing `strg + a + d` (press and hold `strg and type `ad`. You should be detached and back to normal shell. Here you can exit the shell - the daemon (aka the web app) invoked in the screen session will not be terminated (if you would invoke the daemon in your normal shell it would be terminated if you exit the terminal).
+You can see the port where it's running (`7505`). Detach from the screen session when it started up successfully, i.e. when you see ``[info] p.c.s.NettyServer - Listening for HTTP on /0:0:0:0:0:0:0:0:7505"``. Detaching is done by pressing `strg + a + d` (press and hold `strg` and type `ad`. You should be detached and back to normal shell. Here you can exit the shell - the daemon (aka the web app) invoked in the screen session will not be terminated (if you would invoke the daemon in your normal shell it would be terminated if you exit the terminal).
 
 # server
 
-We have git cloned repos at three locations:
+We have git-cloned repos at three locations:
 
 ## production
 
-The production web app (the one serving "https://alma.lobid.org/resources/" ) is deployed at two server, one of them is the fallback server. If the production web app is failing, apache (using the HA proxy directive) automatically switches to the fallback server at `quaoar1:7507` when `weywot2:7507` is down, e.g. when `weywot2:7507` is restarted when deploying. Thus we always have a seemingly working API. Apache switches back to `weywot2:7507` if that one is up again. Both apps are monitored by `monit`.
+The production web app serves "https://alma.lobid.org/resources/". It's deployed at *two* server, one of them is the fallback server. If the production web app is failing, apache (using the HA proxy directive) automatically switches to the fallback server at `quaoar1:7507` when `weywot2:7507` is down, e.g. when `weywot2:7507` is restarted when deploying. Thus we always have a seemingly working API. Apache switches back to `weywot2:7507` if that one is up again. Both apps are monitored by `monit`.
 
-The web app (aka "the API") uses the index configured with `index.name`.
+The web app (aka "the API") uses the index configured by `index.name`.
 
 ### weywot2, port 7507
 
@@ -129,6 +129,6 @@ This serves "https://test.alma.lobid.org/resources/" (accessible only when in VP
 
 ### weywot2, port 7505
 
-At ``sol@weywot2:~/git/lobid-resources-test`` the test API is deployed. This is also the quick test place for Aleph lobid API (thus the name is missing `alma` in its path). Don't worry, it's deliberately so.
+At ``sol@weywot2:~/git/lobid-resources-test`` the test API is deployed. This is also the quick test place for Aleph lobid API (thus the name is missing `alma` in its path).
 
 
