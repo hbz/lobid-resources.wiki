@@ -29,7 +29,7 @@ The webhook configuration is part of [web/conf/resources.conf](https://github.co
 
 If you want to update an index, call the webhook listener like this:
 
-``sol@weywot2:$ curl http://localhost:7505/resources/webhook/update-alma?token=secret``
+``sol@quaoar2:$ curl http://localhost:7505/resources/webhook/update-alma?token=secret``
 
 The paramter `token` must have the value configured in `webhook.alma.token`. 
 This update call will ETL the file configured in `webhook.alma.update.filename` into the index named as described in `webhook.alma.update.indexname`.
@@ -38,7 +38,7 @@ This update call will ETL the file configured in `webhook.alma.update.filename` 
 
 If you want to create an index, call the webhook listener like this:
 
-``sol@weywot2:$ curl http://localhost:7505/resources/webhook/basedump-alma?token=secret``
+``sol@quaoar2:$ curl http://localhost:7505/resources/webhook/basedump-alma?token=secret``
 
 It's deliberately not possible to created an index not suffixed with a timestamp.
 It's also deliberately not possible to assign an alias not suffixed with `-staging`.
@@ -53,7 +53,7 @@ configuration looks like. You would call it like this:
 
 ``$ curl http://test.alma.lobid.org/resources/webhook/update-alma?token=secret``
 
-This domain is ("normally") wired to the play app currently running at weywot2 at port 7505.
+This domain is ("normally") wired to the play app currently running at `quaoar2` at port `7505`.
 Note that the test-app is only running in a screen session, i.e. it is not monitored and thus not automatically restarted if down. Look at "deploy"-section on how to restart it. 
 Note also that you should only assign lower cased index-names, otherwise there may be problems.
 
@@ -83,10 +83,10 @@ The index alias, which is to be switched,  is configured at: `webhook.alma.based
 # deploy
 
 If you want to deploy a new morph or new programs: 
-It is crucial to know that it is not sufficient to reside in the git repo (`sol@weywot2:[~/git/lobid-resources-test/] `) and do your normal `git pull` and `mvn clean install -DskipTests=true` - you have to also _restart_ the play app so that the new maven build and morphs are taken into account. 
+It is crucial to know that it is not sufficient to reside in the git repo (`sol@quaoar2:[~/git/lobid-resources-test/] `) and do your normal `git pull` and `mvn clean install -DskipTests=true` - you have to also _restart_ the play app so that the new maven build and morphs are taken into account. 
 Note that changing the `webhook` parameters in `web/conf/resources.conf` are loaded dynamically whenever a webhook is called, so you don't need to restart anything when changing these configs. 
 
-_Important_: as the web app is deployed in a high available setting (i.e. mirrored at two different server) you have to deploy at both server: `weywot2` and `quaoar1` to have them both in sync. See following "server" section how to do this. 
+_Important_: as the web app is deployed in a high available setting (i.e. mirrored at two different server) you have to deploy at both server: `quaoar2` and `quaoar1` to have them both in sync. See following "server" section how to do this. 
 
 Have a look at the logs in `web/logs/*.log` to see whats going on: `application.log` is the log file of the web app, `ETL.log` is the log file of the invoked ETL processes (that's the library you've built by doing `mvn clean install` at root of the repo).
 
@@ -98,7 +98,7 @@ To invoke a "restart" of the production API it's sufficient to kill the running 
 
 The test web app is not monitored by `monit` and thus not automatically started - which is a good thing when it comes to testing. It runs in a screen session. Open it by doing: 
 
-``sol@weyowt2:~/git/lobid-resources-test/web $ screen -r`` 
+``sol@quaoar2:~/git/lobid-resources-test/web $ screen -r`` 
 
 We always directly see what's going on. Stop the web app by pressing `strg + c`. Start it by invoking the last command ( press `strg + cursorUp`) or type:
  
@@ -112,13 +112,13 @@ We have git-cloned repos at three locations:
 
 ## production
 
-The production web app serves "https://alma.lobid.org/resources/". It's deployed at *two* server, one of them is the fallback server. If the production web app is failing, apache (using the HA proxy directive) automatically switches to the fallback server at `quaoar1:7507` when `weywot2:7507` is down, e.g. when `weywot2:7507` is restarted when deploying. Thus we always have a seemingly working API. Apache switches back to `weywot2:7507` if that one is up again. Both apps are monitored by `monit`.
+The production web app serves "https://alma.lobid.org/resources/". It's deployed at *two* server, one of them is the fallback server. If the production web app is failing, apache (using the HA proxy directive) automatically switches to the fallback server at `quaoar1:7507` when `quaoar2:7507` is down, e.g. when `quaoar2:7507` is restarted when deploying. Thus we always have a seemingly working API. Apache switches back to `quaoar2:7507` if that one is up again. Both apps are monitored by `monit`.
 
 The web app (aka "the API") uses the index configured by `index.name`.
 
-### weywot2, port 7507
+### quaoar2, port 7507
 
-At `sol@weywot2:~/git/lobid-resources-alma` the production API is deployed.
+At `sol@quaoar2:~/git/lobid-resources-alma` the production API is deployed.
 
 ### quaor1, port 7507
 
@@ -127,8 +127,8 @@ At `sol@quaoar1:~/git/lobid-resources-alma` the production API fallback is deplo
 ## test
 This serves "https://test.alma.lobid.org/resources/" (accessible only when in VPN).
 
-### weywot2, port 7505
+### quaoar2, port 7505
 
-At ``sol@weywot2:~/git/lobid-resources-test`` the test API is deployed. This is also the quick test place for Aleph lobid API (thus the name is missing `alma` in its path).
+At ``sol@quaoar2:~/git/lobid-resources-test`` the test API is deployed. This is also the quick test place for Aleph lobid API (thus the name is missing `alma` in its path).
 
 
