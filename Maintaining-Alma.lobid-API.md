@@ -40,14 +40,14 @@ If you want to create an index, call the webhook listener like this:
 
 ``sol@quaoar2:$ curl http://localhost:7505/resources/webhook/basedump-alma?token=secret``
 
-It's deliberately not possible to created an index not suffixed with a timestamp.
+It's deliberately not possible to create an index not suffixed with a timestamp.
 It's also deliberately not possible to assign an alias not suffixed with `-staging`.
 Both (suffixing timestamp to the index-name and `-staging` to the index-alias) is done automatically.
 The index-alias is created by the value found in `webhook.alma.basedump.indexname` automatically suffixing `-staging`.
 
 ## more details
 
-Principially you can call the webhook from wherever you want, but it's not that save 
+Principally you can call the webhook from wherever you want, but it's not that safe 
 (or: transparent) as it's not guaranteed which webhook is configured or how its
 configuration looks like. You would call it like this:
 
@@ -84,11 +84,11 @@ The index alias, which is to be switched,  is configured at: `webhook.alma.based
 
 If you want to deploy a new morph or new programs: 
 It is crucial to know that it is not sufficient to reside in the git repo (`sol@quaoar2:[~/git/lobid-resources-test/] `) and do your normal `git pull` and `mvn clean install -DskipTests=true` - you have to also _restart_ the play app so that the new maven build and morphs are taken into account. 
-Note that changing the `webhook` parameters in `web/conf/resources.conf` are loaded dynamically whenever a webhook is called, so you don't need to restart anything when changing these configs. 
+Note that changes to the `webhook` parameters in `web/conf/resources.conf` are loaded dynamically whenever a webhook is called, so you don't need to restart anything when changing these configs. 
 
-_Important_: as the web app is deployed in a high available setting (i.e. mirrored at two different server) you have to deploy at both server: `quaoar2` and `quaoar1` to have them both in sync. See following "server" section how to do this. 
+_Important_: as the web app is deployed in a high available setting (i.e. mirrored at two different servers) you have to deploy at both servers: `quaoar2` and `quaoar1` to have them both in sync. See following "server" section how to do this. 
 
-Have a look at the logs in `web/logs/*.log` to see whats going on: `application.log` is the log file of the web app, `ETL.log` is the log file of the invoked ETL processes (that's the library you've built by doing `mvn clean install` at root of the repo).
+Have a look at the logs in `web/logs/*.log` to see whats going on: `application.log` is the log file of the web app, `ETL.log` is the log file of the invoked ETL processes (that's the library you've built by doing `mvn clean install` at the root of the repo).
 
 ## production
 
@@ -112,7 +112,7 @@ We have git-cloned repos at three locations:
 
 ## production
 
-The production web app serves "https://alma.lobid.org/resources/". It's deployed at *two* server, one of them is the fallback server. If the production web app is failing, apache (using the HA proxy directive) automatically switches to the fallback server at `quaoar1:7507` when `quaoar2:7507` is down, e.g. when `quaoar2:7507` is restarted when deploying. Thus we always have a seemingly working API. Apache switches back to `quaoar2:7507` if that one is up again. Both apps are monitored by `monit`.
+The production web app serves "https://alma.lobid.org/resources/". It's deployed at *two* servers, one of them is the fallback server. If the production web app is failing, apache (using the HA proxy directive) automatically switches to the fallback server at `quaoar1:7507` when `quaoar2:7507` is down, e.g. when `quaoar2:7507` is restarted when deploying. Thus we always have a seemingly working API. Apache switches back to `quaoar2:7507` if that one is up again. Both apps are monitored by `monit`.
 
 The web app (aka "the API") uses the index configured by `index.name`.
 
@@ -125,10 +125,11 @@ At `sol@quaoar2:~/git/lobid-resources-alma` the production API is deployed.
 At `sol@quaoar1:~/git/lobid-resources-alma` the production API fallback is deployed.
 
 ## test
+
 This serves "https://test.alma.lobid.org/resources/" (accessible only when in VPN).
 
 ### quaoar2, port 7505
 
-At ``sol@quaoar2:~/git/lobid-resources-test`` the test API is deployed. This is also the quick test place for Aleph lobid API (thus the name is missing `alma` in its path).
+At ``sol@quaoar2:~/git/lobid-resources-test`` the test API is deployed. This is also the quick test place for the Aleph lobid API (thus the name is missing `alma` in its path).
 
 
