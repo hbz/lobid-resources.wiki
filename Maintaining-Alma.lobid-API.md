@@ -126,7 +126,7 @@ At `sol@quaoar1:~/git/lobid-resources-alma` the production API fallback is deplo
 
 ## test
 
-This serves "https://test.alma.lobid.org/resources/" (accessible only when in VPN).
+This serves "http://test.alma.lobid.org/resources/" (accessible only when in VPN).
 
 ### quaoar2, port 7505
 
