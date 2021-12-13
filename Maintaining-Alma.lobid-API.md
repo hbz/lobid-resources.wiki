@@ -86,7 +86,7 @@ If you want to deploy a new morph or new programs:
 It is crucial to know that it is not sufficient to reside in the git repo (`sol@quaoar2:[~/git/lobid-resources-test/] `) and do your normal `git pull` and `mvn clean install -DskipTests=true` - you have to also _restart_ the play app so that the new maven build and morphs are taken into account. 
 Note that changes to the `webhook` parameters in `web/conf/resources.conf` are loaded dynamically whenever a webhook is called, so you don't need to restart anything when changing these configs. 
 
-_Important_: as the web app is deployed in a high available setting (i.e. mirrored at two different servers) you have to deploy at both servers: `quaoar2` and `quaoar1` to have them both in sync. See following "server" section how to do this. 
+_Important_: as the web app is deployed in a high available setting (i.e. mirrored at two different servers) you have to deploy at both servers: `quaoar1` and `quaoar2` to have them both in sync. See following "server" section how to do this. 
 
 Have a look at the logs in `web/logs/*.log` to see whats going on: `application.log` is the log file of the web app, `ETL.log` is the log file of the invoked ETL processes (that's the library you've built by doing `mvn clean install` at the root of the repo).
 
@@ -112,17 +112,17 @@ We have git-cloned repos at three locations:
 
 ## production
 
-The production web app serves "https://alma.lobid.org/resources/". It's deployed at *two* servers, one of them is the fallback server. If the production web app is failing, apache (using the HA proxy directive) automatically switches to the fallback server at `quaoar1:7507` when `quaoar2:7507` is down, e.g. when `quaoar2:7507` is restarted when deploying. Thus we always have a seemingly working API. Apache switches back to `quaoar2:7507` if that one is up again. Both apps are monitored by `monit`.
+The production web app serves "https://alma.lobid.org/resources/". It's deployed at *two* servers, one of them is the fallback server. If the production web app is failing, apache (using the HA proxy directive) automatically switches to the fallback server at `quaoar2:7507` when `quaoar1:7507` is down, e.g. when `quaoar1:7507` is restarted when deploying. Thus we always have a seemingly working API. Apache switches back to `quaoar1:7507` if that one is up again. Both apps are monitored by `monit`.
 
 The web app (aka "the API") uses the index configured by `index.name`.
 
+### quaoar1, port 7507
+
+At `sol@quaoar1:~/git/lobid-resources-alma` the production API is deployed.
+
 ### quaoar2, port 7507
 
-At `sol@quaoar2:~/git/lobid-resources-alma` the production API is deployed.
-
-### quaor1, port 7507
-
-At `sol@quaoar1:~/git/lobid-resources-alma` the production API fallback is deployed.
+At `sol@quaoar2:~/git/lobid-resources-alma` the production API fallback is deployed.
 
 ## test
 
