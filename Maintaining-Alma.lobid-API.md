@@ -1,6 +1,9 @@
+# configure
+There is a `web/conf/resources.conf_template` which is to be copied to `web/conf/resources.conf` and configured properly.
+
 # webhook: updating, creating and switching an index
 
-The webhook configuration is part of [web/conf/resources.conf](https://github.com/hbz/lobid-resources/blob/master/web/conf/resources.conf).
+The webhook configuration is part of [web/conf/resources.conf](https://github.com/hbz/lobid-resources/blob/master/web/conf/resources.conf_template).
 
     webhook = {
         alma = {
