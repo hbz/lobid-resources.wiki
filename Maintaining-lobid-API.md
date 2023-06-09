@@ -86,8 +86,8 @@ The index alias, which is to be switched,  is configured at: `webhook.alma.based
 
 _note_: the deployment is automatized via cron. If the deployment at Friday is enough for you, you don't need to do anything here. From the cron:
 ```
-00 20 * * Fri ssh sol@quaoar1 "cd /home/sol/git/lobid-resources-alma/ && git pull && mvn install -DskipTests=true && cd web/ &&  bash restart.sh lobid-resources-alma"
-00 20 * * Tue ssh sol@quaoar3 "cd /home/sol/git/lobid-resources-alma/ &&  git pull && mvn install -DskipTests=true && cd web/ && bash restart.sh lobid-resources-alma"
+00 20 * * Fri ssh sol@quaoar1 "cd /home/sol/git/lobid-resources-alma/ && git pull && mvn install -DskipTests=true && cd web/ && bash restart.sh lobid-resources-alma"
+00 20 * * Tue ssh sol@quaoar3 "cd /home/sol/git/lobid-resources-alma/ && git pull && mvn install -DskipTests=true && cd web/ && bash restart.sh lobid-resources-alma"
 ```
 If you want to deploy a new FIX or new programs: 
 It is crucial to know that it is not sufficient to reside in the git repo (`sol@quaoar3:[~/git/lobid-resources-test/] `) and do your normal `git pull` and `mvn clean install -DskipTests=true` - you have to also _restart_ the play app so that the new maven build and morphs are taken into account. 
