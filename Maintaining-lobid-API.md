@@ -120,9 +120,9 @@ The web app (aka "the API") uses the index configured by `index.name`.
 
 At `sol@quaoar1:~/git/lobid-resources-alma` the production API is deployed.
 
-### quaoar2, port 7507
+### quaoar3, port 7507
 
-At `sol@quaoar2:~/git/lobid-resources-alma` the production API fallback is deployed.
+At `sol@quaoar3:~/git/lobid-resources-alma` the production API fallback is deployed.
 
 ## test
 
