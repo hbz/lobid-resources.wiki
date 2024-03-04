@@ -32,32 +32,21 @@ The webhook configuration is part of [web/conf/resources.conf](https://github.co
 
 If you want to update an index, call the webhook listener like this:
 
-``sol@quaoar1:$ curl http://localhost:7507/resources/webhook/update-alma?token=secret``
+``$user@prod:$ curl http://localhost:7507/resources/webhook/update-alma?token=secret``
 
-The paramter `token` must have the value configured in `webhook.alma.token`. 
+The parameter `token` must have the value configured in `webhook.alma.token`. 
 This update call will ETL the file configured in `webhook.alma.update.filename` into the index named as described in `webhook.alma.update.indexname`.
 
 ## create an index
 
 If you want to create an index, call the webhook listener like this:
 
-``sol@quaoar3:$ curl http://localhost:7507/resources/webhook/basedump-alma?token=secret``
+``$user@prod:$ curl http://localhost:7507/resources/webhook/basedump-alma?token=secret``
 
 It's deliberately not possible to create an index not suffixed with a timestamp.
 It's also deliberately not possible to assign an alias not suffixed with `-staging`.
 Both (suffixing timestamp to the index-name and `-staging` to the index-alias) is done automatically.
 The index-alias is created by the value found in `webhook.alma.basedump.indexname` automatically suffixing `-staging`.
-
-## more details
-
-Principally you can call the webhook from wherever you want, but it's not that safe 
-(or: transparent) as it's not guaranteed which webhook is configured or how its
-configuration looks like. You would call it like this:
-
-``$ curl http://test.lobid.org/resources/webhook/update-alma?token=secret``
-
-This domain is ("normally") wired to the play app currently running at `quaoar3` at port `7502`. 
-Note also that you should only assign lower cased index-names, otherwise there may be problems.
 
 ## switching index aliases
 
@@ -86,14 +75,14 @@ The index alias, which is to be switched,  is configured at: `webhook.alma.based
 
 _note_: the deployment is automatized via cron. If the deployment at Friday is enough for you, you don't need to do anything here. From the cron:
 ```
-00 20 * * Fri ssh sol@quaoar1 "cd /home/sol/git/lobid-resources-alma/ && git pull && mvn install -DskipTests=true && cd web/ && bash restart.sh lobid-resources-alma"
-00 20 * * Tue ssh sol@quaoar3 "cd /home/sol/git/lobid-resources-alma/ && git pull && mvn install -DskipTests=true && cd web/ && bash restart.sh lobid-resources-alma"
+00 20 * * Fri ssh $user@prod "cd /home/$user/git/lobid-resources-alma/ && git pull && mvn install -DskipTests=true && cd web/ && bash restart.sh lobid-resources-alma"
+00 20 * * Tue ssh $user@stage "cd /home/$user/git/lobid-resources-alma/ && git pull && mvn install -DskipTests=true && cd web/ && bash restart.sh lobid-resources-alma"
 ```
 If you want to deploy a new FIX or new programs: 
-It is crucial to know that it is not sufficient to reside in the git repo (`sol@quaoar3:[~/git/lobid-resources-test/] `) and do your normal `git pull` and `mvn clean install -DskipTests=true` - you have to also _restart_ the play app so that the new maven build and morphs are taken into account. 
+It is crucial to know that it is not sufficient to reside in the git repo (`$user@stage:[~/git/lobid-resources-test/] `) and do your normal `git pull` and `mvn clean install -DskipTests=true` - you have to also _restart_ the play app so that the new maven build and morphs are taken into account. 
 Note that changes to the `webhook` parameters in `web/conf/resources.conf` are loaded dynamically whenever a webhook is called, so you don't need to restart anything when changing these configs. 
 
-_Important_: as the web app is deployed in a high available setting (i.e. mirrored at two different servers) you have to deploy at both servers: `quaoar1` and `quaoar3` to have them both in sync. See following "server" section how to do this. 
+_Important_: as the web app is deployed in a high available setting (i.e. mirrored at two different servers) you have to deploy at both servers: `$prod` and `$stage` to have them both in sync. See following "server" section how to do this. 
 
 Have a look at the logs in `web/logs/*.log` to see whats going on: `application.log` is the log file of the web app, `ETL.log` is the log file of the invoked ETL processes (that's the library you've built by doing `mvn clean install` at the root of the repo).
 
@@ -103,8 +92,8 @@ To invoke a "restart" of an API it's sufficient to kill the running web app - it
 
 ## test
 
-Test runs at `quaoar3:7502`. It's also monitored, thus Killing the PID invokes a restart (which may take up to 5 minutes). You also could start it manually: first ``# monit stop lobid-resources-test`` and then:
-``rm /home/sol/git/lobid-resources-test/web/target/universal/stage/RUNNING_PID; sbt "start 7502"`` 
+Test runs at `$stage:7502`. It's also monitored, thus Killing the PID invokes a restart (which may take up to 5 minutes). You also could start it manually: first ``# monit stop lobid-resources-test`` and then:
+``rm /home/$user/git/lobid-resources-test/web/target/universal/stage/RUNNING_PID; sbt "start 7502"`` 
 
 # server
 
@@ -112,24 +101,22 @@ We have git-cloned repos at three locations:
 
 ## production
 
-The production web app serves "https://alma.lobid.org/resources/". It's deployed at *two* servers, one of them is the fallback server. If the production web app is failing, apache (using the HA proxy directive) automatically switches to the fallback server at `quaoar2:7507` when `quaoar1:7507` is down, e.g. when `quaoar1:7507` is restarted when deploying. Thus we always have a seemingly working API. Apache switches back to `quaoar1:7507` if that one is up again. Both apps are monitored by `monit`.
+The production web app serves "https://alma.lobid.org/resources/". It's deployed at *two* servers, one of them is the fallback server. If the production web app is failing, apache (using the HA proxy directive) automatically switches to the fallback server at `$stage:7507` when `$prod:7507` is down, e.g. when `$prod:7507` is restarted when deploying. Thus we always have a seemingly working API. Apache switches back to `$prod:7507` if that one is up again. Both apps are monitored by `monit`.
 
 The web app (aka "the API") uses the index configured by `index.name`.
 
-### quaoar1, port 7507
+### $prod, port 7507
 
-At `sol@quaoar1:~/git/lobid-resources-alma` the production API is deployed.
+At `$user@prod:~/git/lobid-resources-alma` the production API is deployed.
 
-### quaoar3, port 7507
+### $stage, port 7507
 
-At `sol@quaoar3:~/git/lobid-resources-alma` the production API fallback is deployed.
+At `$user@stage:~/git/lobid-resources-alma` the production API fallback is deployed.
 
 ## test
 
 This serves "http://test.lobid.org/resources/".
 
-### quaoar3, port 7502
+### $stage, port 7502
 
-At ``sol@quaoar3:~/git/lobid-resources-test`` the test API is deployed.
-
-
+At ``$user@stage:~/git/lobid-resources-test`` the test API is deployed.
