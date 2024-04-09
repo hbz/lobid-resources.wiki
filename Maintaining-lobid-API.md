@@ -35,7 +35,7 @@ If you want to update an index, call the webhook listener like this:
 ``$user@prod:$ curl http://localhost:7507/resources/webhook/update-alma?token=secret``
 
 The parameter `token` must have the value configured in `webhook.alma.token`. 
-This update call will ETL the file configured in `webhook.alma.update.filename` into the index named as described in `webhook.alma.update.indexname`.
+This update call will ETL the file configured in `webhook.alma.update.filename` into the index named as described in `webhook.alma.update.indexname`. The file `update.xml.bgzf` contains all the updates up to the last basedump, so it's sufficient to only index this one file at any point (given that that the newest basedump is indexed).
 
 ## create an index
 
