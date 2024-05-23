@@ -2,17 +2,17 @@
 
 |**MARC-Feld**|**Inhalt**|**if & how transformed**|
 |---------|----|---------|
-|001|Kontrollnummer|"id"|
+|001|Kontrollnummer|`"id"`|
 |003|Kontrollnummer-Identifier| - |
 |005|Datum und Zeit der letzten Transaktion| - |
 |006|Datenelemente mit fester Länge - Weiteres Material| - |
 |007|Feld mit fester Länge zur physischen Beschreibung - Allgemeine Information| - |
-|007a|Feld mit fester Länge zur physischen Beschreibung - Karte| - |
-|007c|Feld mit fester Länge zur physischen Beschreibung - Elektronische Ressource| - |
-|007f|Feld mit fester Länge zur physischen Beschreibung - Materialien für Blinde und Sehbehinderte| - |
-|007g|Feld mit fester Länge zur physischen Beschreibung - Projizierte Grafik| - |
-|007h|Feld mit fester Länge zur physischen Beschreibung - Mikroform| - |
-|007k|Feld mit fester Länge zur physischen Beschreibung - Nichtprojizierte Grafik| - |
+|007a|Feld mit fester Länge zur physischen Beschreibung - Karte| -> `"type":"Map"` |
+|007c|Feld mit fester Länge zur physischen Beschreibung - Elektronische Ressource| -> `"medium"` = "Datenträger":	"http://rdaregistry.info/termList/RDAMediaType/1003" |
+|007f|Feld mit fester Länge zur physischen Beschreibung - Materialien für Blinde und Sehbehinderte| if fb -> `"medium"` = "Blindenschrift":	"http://purl.org/library/BrailleBook" |
+|007g|Feld mit fester Länge zur physischen Beschreibung - Projizierte Grafik| -> `"medium"` = "Audio-Visuell":	"http://purl.org/ontology/bibo/AudioVisualDocument" & "Video": "http://rdaregistry.info/termList/RDAMediaType/1008" |
+|007h|Feld mit fester Länge zur physischen Beschreibung - Mikroform| -> `"medium"` = "Mikroformat": "http://rdaregistry.info/termList/RDAMediaType/1002" |
+|007k|Feld mit fester Länge zur physischen Beschreibung - Nichtprojizierte Grafik| if k[fhjs]-> `"medium"`:  "Print":	"http://rdaregistry.info/termList/RDAproductionMethod/1010"; if ^[kr].*"
 |007m|Feld mit fester Länge zur physischen Beschreibung - Film| - |
 |007o|Feld mit fester Länge zur physischen Beschreibung - Medienkombination| - |
 |007q|Feld mit fester Länge zur physischen Beschreibung - Notierte Musik| - |
